@@ -101,7 +101,7 @@ export async function runCycle({ targetRepo, runsDir, logFile, cycleId }) {
   const workflow = nightCycleWorkflow(model);
   if (existsSync(checkpointFile)) {
     const { checkpoint } = JSON.parse(readFileSync(checkpointFile, "utf8"));
-    if (checkpoint.phase !== "completed") {
+    if (checkpoint.phase !== "completed" && checkpoint.phase !== "finished") {
       logLine(logFile, { type: "resume", cycleId, superstep: checkpoint.superstep, next: checkpoint.nextNodeIds });
       const result = await runner.resume(workflow, { input: { cycleId } }, { checkpoint });
       return { resumed: true, status: result.status, output: result.output, steps: result.steps?.map((s) => s.nodeId) };
