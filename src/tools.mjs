@@ -265,7 +265,7 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
         result.status = "integrate-failed";
         result.error = String(error.stderr || error.message).slice(0, 500);
       }
-      logLine(logFile, { type: "verify", taskId, status: result.status, pr: result.pr });
+      logLine(logFile, { type: "verify", taskId, status: result.status, pr: result.pr, stage: result.stage, error: result.error });
       return result;
     }
   });
