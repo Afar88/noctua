@@ -241,7 +241,7 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
           logLine(logFile, { type: "verify", taskId, status: result.status, stage: result.stage, error: result.error });
           return result;
         }
-        await sh("git", ["push", "-u", "origin", branch], worktree);
+        await sh("git", ["push", "-u", "origin", branch, "--force"], worktree);
         const { stdout: remoteUrl } = await sh("git", ["remote", "get-url", "origin"], worktree);
         const match = /github\.com[/:]([^/]+\/[^/.]+)/.exec(remoteUrl);
         const repoSlug = match ? match[1].replace(/\.git$/, "") : "";
