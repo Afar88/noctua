@@ -1,6 +1,6 @@
 import { createProviderFromModel } from "@future-agi/omega-core";
 
-export const MODEL_SPEC = process.env.NIGHTSHIFT_MODEL || "google:gemini-2.5-flash";
+export const MODEL_SPEC = process.env.NIGHTSHIFT_MODEL || "google:gemini-3.5-flash-lite";
 
 let cached;
 export function crewModel() {

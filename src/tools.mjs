@@ -66,7 +66,7 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
       }
       // 4. open branches the crew already has out
       try {
-        const { stdout } = await sh("git", ["branch", "-a", "--list", "*nightshift/*"], targetRepo);
+        const { stdout } = await sh("git", ["branch", "-a", "--list", "*noctua/**"], targetRepo);
         scan.openCrewBranches = stdout.split("\n").map((line) => line.trim()).filter(Boolean);
       } catch {
         scan.openCrewBranches = [];
@@ -91,15 +91,27 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
       const worktree = join(runsDir, "worktrees", taskId);
       mkdirSync(join(runsDir, "worktrees"), { recursive: true });
       const result = { taskId, branch, worktree };
+      // a previous crashed attempt may have left the worktree directory and the branch behind:
+      // clear both so a re-run of this step starts clean and produces equivalent work
+      if (existsSync(worktree)) {
+        await sh("git", ["worktree", "remove", "--force", worktree], targetRepo).catch(async () => {
+          await sh("rm", ["-rf", worktree], targetRepo).catch(() => {});
+          await sh("git", ["worktree", "prune"], targetRepo).catch(() => {});
+        });
+        result.recovered = true;
+      }
       try {
         await sh("git", ["fetch", "origin", "main"], targetRepo).catch(() => {});
         const { stdout: remotes } = await sh("git", ["remote"], targetRepo);
         const base = remotes.split("\n").includes("origin") ? "origin/main" : "main";
         await sh("git", ["worktree", "add", "-b", branch, worktree, base], targetRepo);
       } catch (error) {
-        // branch may already exist from a crashed run: reuse it
+        // branch already exists from the crashed run: restart it from the base instead
         try {
-          await sh("git", ["worktree", "add", worktree, branch], targetRepo);
+          await sh("git", ["branch", "-D", branch], targetRepo);
+          const { stdout: remotes } = await sh("git", ["remote"], targetRepo);
+          const base = remotes.split("\n").includes("origin") ? "origin/main" : "main";
+          await sh("git", ["worktree", "add", "-b", branch, worktree, base], targetRepo);
           result.reused = true;
         } catch (error2) {
           result.status = "worktree-failed";
@@ -155,9 +167,19 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
         result.status = "no-worktree";
         return result;
       }
-      // verification gate: install minimal deps? use npm test/build if the repo has them
+      // verification gate: install deps in the fresh worktree, then run the project's checks
       let gateOutput = "";
       let passed = true;
+      try {
+        await sh("npm", ["install", "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error"], worktree);
+        gateOutput += "install: pass\n";
+      } catch (error) {
+        gateOutput += `install: FAIL ${String(error.message).slice(0, 200)}\n`;
+        result.gate = gateOutput.trim();
+        result.status = "checks-failed";
+        logLine(logFile, { type: "verify", taskId, status: result.status });
+        return result;
+      }
       for (const [name, args] of [["test", ["test", "--if-present"]], ["build", ["run", "build", "--if-present"]]]) {
         try {
           await sh("npm", args, worktree);
@@ -180,11 +202,11 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
           result.status = "no-change";
           return result;
         }
-        await sh("git", ["config", "user.email", "nightshift-crew@users.noreply.github.com"], worktree);
-        await sh("git", ["config", "user.name", "nightshift-crew"], worktree);
-        await sh("git", ["commit", "-m", `nightshift: ${summary}\n\nAutonomous night-shift change. Verified: tests + build pass in the agent worktree.`], worktree);
+        await sh("git", ["config", "user.email", "noctua@users.noreply.github.com"], worktree);
+        await sh("git", ["config", "user.name", "noctua"], worktree);
+        await sh("git", ["commit", "-m", `noctua: ${summary}\n\nAutonomous night-shift change. Verified: tests + build pass in the agent worktree.`], worktree);
         await sh("git", ["push", "-u", "origin", branch], worktree);
-        const { stdout: prOut } = await sh("gh", ["pr", "create", "--title", `nightshift: ${summary}`.slice(0, 70), "--body", [
+        const { stdout: prOut } = await sh("gh", ["pr", "create", "--title", `noctua: ${summary}`.slice(0, 70), "--body", [
           "Autonomous night-shift crew change.",
           "",
           `- Task: ${taskId}`,

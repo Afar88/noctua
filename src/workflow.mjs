@@ -45,13 +45,13 @@ export function nightCycleWorkflow(model) {
         arguments: {
           taskId: "{{input.cycleId}}",
           instructions: "{{nodes.plan.content}}",
-          branch: "nightshift/{{input.cycleId}}"
+          branch: "noctua/{{input.cycleId}}"
         }
       }),
       toolStep("verify", "verify_integrate", {
         arguments: {
           taskId: "{{input.cycleId}}",
-          branch: "nightshift/{{input.cycleId}}",
+          branch: "noctua/{{input.cycleId}}",
           summary: "autonomous fix for {{input.cycleId}}"
         }
       }),

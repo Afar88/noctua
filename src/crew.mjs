@@ -23,8 +23,8 @@ function arg(flag, fallback) {
 const hasFlag = (flag) => process.argv.includes(flag);
 
 const targetRepo = resolve(arg("--target", process.cwd()));
-const runsDir = join(targetRepo, "runs", "nightshift");
-const logFile = join(runsDir, "night-shift.jsonl");
+const runsDir = join(targetRepo, "runs", "noctua");
+const logFile = join(runsDir, "noctua-log.jsonl");
 const stateFile = join(runsDir, "state.json");
 mkdirSync(runsDir, { recursive: true });
 
@@ -67,7 +67,7 @@ async function main() {
   const state = loadState();
   const shiftEnd = new Date(state.startedAt).getTime() + shiftHours * 3600 * 1000;
   logLine(logFile, { type: "shift-start", targetRepo, shiftHours, pid: process.pid });
-  console.log(`nightshift crew online — target ${targetRepo}, shift ${shiftHours}h, pid ${process.pid}`);
+  console.log(`noctua online — target ${targetRepo}, shift ${shiftHours}h, pid ${process.pid}`);
 
   // resume a cycle the last process died inside, before anything else
   const orphaned = unfinishedCycle();
