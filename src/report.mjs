@@ -133,6 +133,62 @@ function main() {
   mkdirSync(join(targetRepo, "docs"), { recursive: true });
   writeFileSync(reportFile, lines.join("\n"));
   console.log(`Morning report written to ${reportFile}`);
+
+  // Write runs/night-shift.log
+  const nightShiftLogFile = join(targetRepo, "runs", "night-shift.log");
+  const nightShiftLogLines = [];
+  for (const entry of logLines) {
+    const time = entry.at ? entry.at.slice(11, 16) : "00:00";
+    let summary = "";
+    switch (entry.type) {
+      case "shift-start":
+        summary = `Shift started (target: ${entry.targetRepo}, hours: ${entry.shiftHours}, pid: ${entry.pid})`;
+        break;
+      case "shift-end":
+        summary = `Shift ended (cycles: ${entry.cycles}, PRs: ${entry.prs})`;
+        break;
+      case "cycle-start":
+        summary = `Cycle started: ${entry.cycleId}`;
+        break;
+      case "cycle-end":
+        summary = `Cycle ended: ${entry.cycleId} — status: ${entry.status}${entry.resumed ? " (resumed)" : ""}`;
+        break;
+      case "cycle-error":
+        summary = `Cycle error in ${entry.cycleId}: ${entry.error}`;
+        break;
+      case "crew-crash":
+        summary = `Crew crash: ${entry.error}`;
+        break;
+      case "plug-restored":
+        summary = `Plug restored / cycle resumed: ${entry.cycleId}`;
+        break;
+      case "resume":
+        summary = `Cycle ${entry.cycleId} resumed at superstep ${entry.superstep}`;
+        break;
+      case "checkpoint":
+        summary = `Checkpoint superstep ${entry.superstep} (next: ${JSON.stringify(entry.next)})`;
+        break;
+      case "scan":
+        summary = `Scan: tests=${entry.tests}, build=${entry.build}, todos=${entry.todos}, sonarIssues=${entry.sonarIssues ?? "N/A"}`;
+        break;
+      case "delegate-start":
+        summary = `Delegate start: task ${entry.taskId} on branch ${entry.branch}`;
+        break;
+      case "delegate-end":
+        summary = `Delegate end: task ${entry.taskId} — status: ${entry.status}, seconds: ${entry.seconds}, diffBytes: ${entry.diffBytes}`;
+        break;
+      case "verify":
+        summary = `Verify / integrate: task ${entry.taskId} — status: ${entry.status}${entry.pr ? `, PR: ${entry.pr}` : ""}${entry.error ? `, error: ${entry.error}` : ""}`;
+        break;
+      default:
+        summary = `${entry.type} ${JSON.stringify(entry)}`;
+        break;
+    }
+    nightShiftLogLines.push(`${time} ${entry.type} ${summary}`);
+  }
+  mkdirSync(join(targetRepo, "runs"), { recursive: true });
+  writeFileSync(nightShiftLogFile, nightShiftLogLines.join("\n") + "\n");
+  console.log(`Night shift log written to ${nightShiftLogFile}`);
 }
 
 main();

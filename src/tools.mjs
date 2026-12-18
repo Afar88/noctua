@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tool } from "@future-agi/omega-core";
 
 const run = promisify(execFile);
@@ -23,7 +23,7 @@ const GENESIS = "0".repeat(64);
  * without breaking the chain. `verify_log` in test/ checks a whole file.
  */
 export function logLine(logFile, entry) {
-  mkdirSync(join(logFile, ".."), { recursive: true });
+  mkdirSync(dirname(logFile), { recursive: true });
   let prev = GENESIS;
   if (existsSync(logFile)) {
     const lines = readFileSync(logFile, "utf8").trim().split("\n").filter(Boolean);
