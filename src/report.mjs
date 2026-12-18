@@ -80,8 +80,9 @@ function main() {
   let mergedCount = 0;
   let openPrs = [];
   try {
-    const repoSlug = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8" }).trim().replace(/^.*github\.com[:\/]/, "").replace(/\.git$/, "");
-    const apiOut = execFileSync("gh", ["api", `repos/${repoSlug}/pulls?state=all&per_page=100`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const safeEnv = { PATH: "/usr/local/bin:/usr/bin:/bin" };
+    const repoSlug = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8", env: safeEnv }).trim().replace(/^.*github\.com[:\/]/, "").replace(/\.git$/, "");
+    const apiOut = execFileSync("gh", ["api", `repos/${repoSlug}/pulls?state=all&per_page=100`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: safeEnv });
     const allPrs = JSON.parse(apiOut);
     const crewPrs = allPrs.filter(p => (p.head?.ref || "").startsWith("noctua/"));
     mergedCount = crewPrs.filter(p => p.merged_at).length;
