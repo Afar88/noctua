@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/**
+ * Morning report generator.
+ *
+ * Usage:
+ *   node src/report.mjs --target /path/to/repo
+ */
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { verifyLogChain } from "./tools.mjs";
+
+function arg(flag, fallback) {
+  const index = process.argv.indexOf(flag);
+  return index === -1 ? fallback : process.argv[index + 1];
+}
+
+const targetRepo = resolve(arg("--target", process.cwd()));
+const runsDir = join(targetRepo, "runs", "noctua");
+const logFile = join(runsDir, "noctua-log.jsonl");
+const stateFile = join(runsDir, "state.json");
+const reportFile = join(targetRepo, "docs", "MORNING-REPORT.md");
+
+function main() {
+  if (!existsSync(stateFile) || !existsSync(logFile)) {
+    console.error(`Error: runs/noctua/state.json or runs/noctua/noctua-log.jsonl not found in ${targetRepo}`);
+    process.exit(1);
+  }
+
+  const state = JSON.parse(readFileSync(stateFile, "utf8"));
+  const logLines = readFileSync(logFile, "utf8").trim().split("\n").filter(Boolean).map(l => JSON.parse(l));
+
+  // Find shift start and end
+  let shiftStartEntry = logLines.find(l => l.type === "shift-start");
+  let shiftEndEntry = logLines.find(l => l.type === "shift-end");
+
+  let shiftStart = shiftStartEntry ? shiftStartEntry.at : (state.startedAt || "Unknown");
+  let nightDate = shiftStart.slice(0, 10);
+  let shiftEnd = shiftEndEntry ? shiftEndEntry.at : (logLines.length ? logLines[logLines.length - 1].at : "In progress");
+
+  // Verify hash chain
+  let verification;
+  try {
+    verification = verifyLogChain(logFile);
+  } catch (err) {
+    verification = { ok: false, error: err.message };
+  }
+
+  // Cycles
+  const cycles = state.cycles || [];
+  const totalCycles = state.cyclesCompleted ?? cycles.length;
+
+  // PRs opened
+  const prsOpened = state.prsOpened || [];
+
+  // What agents worked on (scan entries, cycle summaries, delegate/plan notes from log or state)
+  const agentWork = [];
+  for (const entry of logLines) {
+    if (entry.type === "scan") {
+      agentWork.push(`- **Scan**: tests=${entry.tests}, build=${entry.build}, todos=${entry.todos}, sonarIssues=${entry.sonarIssues ?? "N/A"}`);
+    } else if (entry.type === "cycle-start") {
+      agentWork.push(`- **${entry.cycleId}**: started`);
+    } else if (entry.type === "cycle-end") {
+      agentWork.push(`- **${entry.cycleId}**: ended with status \`${entry.status}\`${entry.resumed ? " (resumed)" : ""}`);
+    } else if (entry.type === "cycle-error") {
+      agentWork.push(`- **${entry.cycleId}**: error: ${entry.error}`);
+    } else if (entry.type === "resume") {
+      agentWork.push(`- **${entry.cycleId}**: resumed at superstep ${entry.superstep}`);
+    }
+  }
+
+  // Build markdown content
+  const lines = [
+    `# Morning Report — ${nightDate}`,
+    ``,
+    `## Shift Overview`,
+    `- **Shift Start**: ${shiftStart}`,
+    `- **Shift End**: ${shiftEnd}`,
+    `- **Total Cycles**: ${totalCycles}`,
+    ``,
+    `## Cycles Summary`,
+    `| Cycle ID | Status | Notes |`,
+    `|---|---|---|`
+  ];
+
+  if (cycles.length === 0) {
+    lines.push(`| (none) | - | - |`);
+  } else {
+    for (const c of cycles) {
+      lines.push(`| ${c.cycleId} | ${c.status} | ${c.resumed ? "Resumed from checkpoint" : "Completed"} |`);
+    }
+  }
+
+  lines.push(
+    ``,
+    `## Pull Requests Opened`,
+    ``
+  );
+
+  if (prsOpened.length === 0) {
+    lines.push(`No pull requests opened during this shift.`);
+  } else {
+    for (const pr of prsOpened) {
+      // pr could be a string URL or object
+      if (typeof pr === "string") {
+        lines.push(`- [Pull Request](${pr})`);
+      } else if (pr && pr.url) {
+        lines.push(`- [${pr.title || pr.url}](${pr.url})`);
+      } else {
+        lines.push(`- \`${JSON.stringify(pr)}\``);
+      }
+    }
+  }
+
+  lines.push(
+    ``,
+    `## Hash-Chain Verification`,
+    `- **Status**: ${verification.ok ? "✅ Verified Clean" : "❌ Tampered or Invalid"}`,
+    `- **Entry Count**: ${verification.entries ?? logLines.length}`,
+    `- **Head Hash**: \`${verification.head || verification.error || "N/A"}\``,
+    ``,
+    `## Agent Work Log`,
+    ``
+  );
+
+  if (agentWork.length === 0) {
+    lines.push(`No logged agent activity found.`);
+  } else {
+    lines.push(...agentWork);
+  }
+
+  lines.push(``);
+
+  mkdirSync(join(targetRepo, "docs"), { recursive: true });
+  writeFileSync(reportFile, lines.join("\n"));
+  console.log(`Morning report written to ${reportFile}`);
+}
+
+main();

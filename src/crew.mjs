@@ -30,7 +30,7 @@ mkdirSync(runsDir, { recursive: true });
 
 const shiftHours = Number(arg("--hours", "7"));
 const once = hasFlag("--once");
-const cyclePauseSeconds = Number(arg("--pause", "45"));
+const cyclePauseSeconds = Number(arg("--pause", "1500"));
 
 function loadState() {
   if (existsSync(stateFile)) return JSON.parse(readFileSync(stateFile, "utf8"));
