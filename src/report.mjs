@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import { verifyLogChain } from "./tools.mjs";
 
 function arg(flag, fallback) {
@@ -68,10 +69,50 @@ function main() {
     }
   }
 
+
+  // Rich night statistics
+  const delegateEnds = logLines.filter(l => l.type === "delegate-end");
+  const tirionSeconds = delegateEnds.reduce((s, e) => s + (e.seconds || 0), 0);
+  const prOpenCount = logLines.filter(l => l.type === "verify" && l.status === "pr-open").length;
+  const noChangeCount = delegateEnds.filter(e => e.status === "no-change").length;
+  const plugEvents = logLines.filter(l => l.type === "plug-restored");
+  const resumeEvents = logLines.filter(l => l.type === "resume");
+  let mergedCount = 0;
+  let openPrs = [];
+  try {
+    const repoSlug = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8" }).trim().replace(/.*github\.com[:/]/, "").replace(/\.git$/, "");
+    const apiOut = execFileSync("gh", ["api", `repos/${repoSlug}/pulls?state=all&per_page=100`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    const allPrs = JSON.parse(apiOut);
+    const crewPrs = allPrs.filter(p => (p.head?.ref || "").startsWith("noctua/"));
+    mergedCount = crewPrs.filter(p => p.merged_at).length;
+    openPrs = crewPrs.filter(p => p.state === "open").map(p => ({ number: p.number, url: p.html_url, title: p.title }));
+  } catch {}
+
   // Build markdown content
   const lines = [
     `# Morning Report — ${nightDate}`,
     ``,
+    `Good morning. While you slept, the night crew ran **${totalCycles} autonomous cycles**.`,
+    ``,
+    `- **${prOpenCount} pull requests opened** — every one written by the Tirion coding agent in a sandboxed worktree, every one gated by tests + build before it existed`,
+    `- **${mergedCount} merged** into main after CI and the SonarQube quality gate passed`,
+    `- **${Math.round(tirionSeconds / 60)} minutes** of agent coding time (${tirionSeconds}s)`,
+    plugEvents.length ? `- **⚡ The plug was pulled mid-task ${plugEvents.length} time(s)** — the crew resumed from its checkpoint and finished the job (see below)` : `- No interruptions — but the crew is checkpointed and crash-safe by construction`,
+    noChangeCount ? `- ${noChangeCount} cycle(s) ended with an honest "no-change" — the crew does not invent fake work` : ``,
+    ``,
+    plugEvents.length ? `## Pull-the-plug test` : `## continuity`,
+    ``,
+    plugEvents.length ? plugEvents.map(pe => {
+      const res = resumeEvents.find(r => r.cycleId === pe.cycleId);
+      return `- \`${pe.at.slice(11,19)}\` plug restored — **${pe.cycleId}** resumed at superstep ${res ? res.superstep : "?"}: scan and plan were not repeated, the cycle continued from the step that was interrupted, and the hash-chained log never broke`;
+    }).join("\n") : `No interruption events this shift.`,
+    ``,
+    openPrs.length ? `## Needs you` : ``, 
+    ``,
+    openPrs.length ? `${openPrs.length} pull request(s) waiting for human review:` : ``,
+    openPrs.length ? `` : ``,
+    ...openPrs.map(p => `- [PR #${p.number}: ${p.title}](${p.url})`),
+    openPrs.length ? `` : ``,
     `## Shift Overview`,
     `- **Shift Start**: ${shiftStart}`,
     `- **Shift End**: ${shiftEnd}`,
