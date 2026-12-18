@@ -88,7 +88,6 @@ function main() {
     openPrs = crewPrs.filter(p => p.state === "open").map(p => ({ number: p.number, url: p.html_url, title: p.title }));
   } catch {}
 
-  // Build markdown content
   const lines = [
     `# Morning Report — ${nightDate}`,
     ``,
@@ -98,7 +97,7 @@ function main() {
     `- **${mergedCount} merged** into main after CI and the SonarQube quality gate passed`,
     `- **${Math.round(tirionSeconds / 60)} minutes** of agent coding time (${tirionSeconds}s)`,
     plugEvents.length ? `- **⚡ The plug was pulled mid-task ${plugEvents.length} time(s)** — the crew resumed from its checkpoint and finished the job (see below)` : `- No interruptions — but the crew is checkpointed and crash-safe by construction`,
-    noChangeCount ? `- ${noChangeCount} cycle(s) ended with an honest "no-change" — the crew does not invent fake work` : ``,
+    noChangeCount ? `- ${noChangeCount} cycle(s) ended with an honest "no-change" — the crew does not invent fake work` : null,
     ``,
     plugEvents.length ? `## Pull-the-plug test` : `## continuity`,
     ``,
@@ -107,12 +106,10 @@ function main() {
       return `- \`${pe.at.slice(11,19)}\` plug restored — **${pe.cycleId}** resumed at superstep ${res ? res.superstep : "?"}: scan and plan were not repeated, the cycle continued from the step that was interrupted, and the hash-chained log never broke`;
     }).join("\n") : `No interruption events this shift.`,
     ``,
-    openPrs.length ? `## Needs you` : ``, 
-    ``,
-    openPrs.length ? `${openPrs.length} pull request(s) waiting for human review:` : ``,
-    openPrs.length ? `` : ``,
+    openPrs.length ? `## Needs you` : null,
+    openPrs.length ? `${openPrs.length} pull request(s) waiting for human review:` : null,
     ...openPrs.map(p => `- [PR #${p.number}: ${p.title}](${p.url})`),
-    openPrs.length ? `` : ``,
+    openPrs.length ? `` : null,
     `## Shift Overview`,
     `- **Shift Start**: ${shiftStart}`,
     `- **Shift End**: ${shiftEnd}`,
@@ -121,7 +118,7 @@ function main() {
     `## Cycles Summary`,
     `| Cycle ID | Status | Notes |`,
     `|---|---|---|`
-  ];
+  ].filter(Boolean);
 
   if (cycles.length === 0) {
     lines.push(`| (none) | - | - |`);
