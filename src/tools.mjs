@@ -158,7 +158,8 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
       const startedAt = Date.now();
       try {
         const tirionHome = process.env.HOME;
-        const { stdout } = await sh("sh", ["-c", `cd "${worktree}" && PATH="${tirionHome}/.local/bin:$PATH" timeout 1500 tirion --prompt ${JSON.stringify(prompt)} 2>/dev/null`], targetRepo);
+        const defaultPath = process.env.PATH || "/usr/local/bin:/usr/bin:/bin";
+        const { stdout } = await sh("sh", ["-c", `cd "${worktree}" && PATH="${tirionHome}/.local/bin:${defaultPath}" timeout 1500 tirion --prompt ${JSON.stringify(prompt)} 2>/dev/null`], targetRepo);
         result.tirionTail = stdout.slice(-1500);
       } catch (error) {
         result.status = "tirion-failed";
