@@ -231,21 +231,39 @@ export function createCrewTools({ targetRepo, runsDir, logFile }) {
         }
         await sh("git", ["config", "user.email", "noctua@users.noreply.github.com"], worktree);
         await sh("git", ["config", "user.name", "noctua"], worktree);
-        await sh("git", ["commit", "-m", `noctua: ${summary}\n\nAutonomous night-shift change. Verified: tests + build pass in the agent worktree.`], worktree);
+        await sh("git", ["add", "-A"], worktree);
+        try {
+          await sh("git", ["commit", "-m", `noctua: ${summary}\n\nAutonomous night-shift change. Verified: tests + build pass in the agent worktree.`], worktree);
+        } catch (error) {
+          result.status = "integrate-failed";
+          result.stage = "commit";
+          result.error = String(error.stderr || error.message).slice(0, 500);
+          logLine(logFile, { type: "verify", taskId, status: result.status, stage: result.stage, error: result.error });
+          return result;
+        }
         await sh("git", ["push", "-u", "origin", branch], worktree);
-        const { stdout: prOut } = await sh("gh", ["pr", "create", "--title", `noctua: ${summary}`.slice(0, 70), "--body", [
+        const { stdout: remoteUrl } = await sh("git", ["remote", "get-url", "origin"], worktree);
+        const match = /github\.com[/:]([^/]+\/[^/.]+)/.exec(remoteUrl);
+        const repoSlug = match ? match[1].replace(/\.git$/, "") : "";
+        const prBody = [
           "Autonomous night-shift crew change.",
           "",
           `- Task: ${taskId}`,
           "- Built by the Tirion coding agent inside a supervised worktree",
           "- Verification gate passed (tests + build) before this PR was opened",
           "- Nothing merges until CI and the SonarQube quality gate pass"
-        ].join("\n"), "--head", branch], worktree);
-        result.pr = prOut.trim();
+        ].join("\n");
+        const { stdout: prOut } = await sh("gh", ["api", `repos/${repoSlug}/pulls`,
+          "-f", `title=noctua: ${summary}`.slice(0, 70),
+          "-f", `body=${prBody}`,
+          "-f", `head=${branch}`,
+          "-f", "base=main"], worktree);
+        const parsed = JSON.parse(prOut);
+        result.pr = parsed.html_url;
         result.status = "pr-open";
       } catch (error) {
         result.status = "integrate-failed";
-        result.error = String(error.message).slice(0, 500);
+        result.error = String(error.stderr || error.message).slice(0, 500);
       }
       logLine(logFile, { type: "verify", taskId, status: result.status, pr: result.pr });
       return result;

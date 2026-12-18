@@ -55,7 +55,9 @@ function unfinishedCycle() {
     if (!existsSync(checkpointFile)) return dir; // started but never checkpointed once
     try {
       const { checkpoint } = JSON.parse(readFileSync(checkpointFile, "utf8"));
-      if (checkpoint.phase !== "completed") return dir;
+      const finished = checkpoint.phase === "completed" ||
+        (Array.isArray(checkpoint.nextNodeIds) && checkpoint.nextNodeIds.length === 0 && checkpoint.phase !== "failed" && checkpoint.superstep > 0);
+      if (!finished) return dir;
     } catch {
       return dir;
     }
