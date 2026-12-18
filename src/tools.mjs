@@ -12,9 +12,36 @@ async function sh(file, args, cwd) {
   return { stdout: stdout.trim(), stderr: stderr.trim() };
 }
 
+import { createHash } from "node:crypto";
+
+const GENESIS = "0".repeat(64);
+
+/**
+ * Append one event to the run log as a hash-chained JSON line: every entry carries
+ * the sha256 of the line before it, so a log claiming hours of autonomous work can
+ * be verified — no entry can be inserted, removed or reordered after the fact
+ * without breaking the chain. `verify_log` in test/ checks a whole file.
+ */
 export function logLine(logFile, entry) {
   mkdirSync(join(logFile, ".."), { recursive: true });
-  appendFileSync(logFile, JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
+  let prev = GENESIS;
+  if (existsSync(logFile)) {
+    const lines = readFileSync(logFile, "utf8").trim().split("\n").filter(Boolean);
+    if (lines.length) prev = createHash("sha256").update(lines[lines.length - 1]).digest("hex");
+  }
+  const line = JSON.stringify({ at: new Date().toISOString(), prev, ...entry });
+  appendFileSync(logFile, line + "\n");
+}
+
+export function verifyLogChain(logFile) {
+  const lines = readFileSync(logFile, "utf8").trim().split("\n").filter(Boolean);
+  let expect = GENESIS;
+  for (const [index, line] of lines.entries()) {
+    const parsed = JSON.parse(line);
+    if (parsed.prev !== expect) return { ok: false, brokenAt: index };
+    expect = createHash("sha256").update(line).digest("hex");
+  }
+  return { ok: true, entries: lines.length, head: expect };
 }
 
 /** Tools the workflow steps call. Everything here is deterministic plumbing; the thinking is in agents. */
