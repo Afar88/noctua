@@ -80,7 +80,19 @@ function main() {
   let mergedCount = 0;
   let openPrs = [];
   try {
-    const repoSlug = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8" }).trim().replace(/.*github\.com[:/]/, "").replace(/\.git$/, "");
+    const remoteUrl = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8" }).trim();
+    // Use a simple, non-backtracking approach for extracting repo slug from remote url (https://github.com/owner/repo or git@github.com:owner/repo)
+    let repoSlug = "";
+    const match = remoteUrl.match(/(?:github\.com[:/])([^\/]+\/[^\/\s]+)(?:\.git)?$/);
+    if (match) {
+      repoSlug = match[1].replace(/\.git$/, "");
+    } else {
+      // Fallback split parsing
+      const parts = remoteUrl.replace(/\.git$/, "").split(/[:/]/);
+      if (parts.length >= 2) {
+        repoSlug = `${parts[parts.length - 2]}/${parts[parts.length - 1]}`;
+      }
+    }
     const apiOut = execFileSync("gh", ["api", `repos/${repoSlug}/pulls?state=all&per_page=100`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
     const allPrs = JSON.parse(apiOut);
     const crewPrs = allPrs.filter(p => (p.head?.ref || "").startsWith("noctua/"));
