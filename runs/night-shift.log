@@ -1,0 +1,265 @@
+16:20 shift-start Shift started (target: /home/ubuntu/repos/noctua, hours: 7, pid: 1086045)
+16:20 cycle-start Cycle started: cycle-20261218-001
+16:20 checkpoint Checkpoint superstep 0 (next: ["scan"])
+16:20 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=1
+16:20 checkpoint Checkpoint superstep 1 (next: ["plan"])
+16:20 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+16:20 delegate-start Delegate start: task cycle-20261218-001 on branch noctua/cycle-20261218-001
+16:20 delegate-end Delegate end: task cycle-20261218-001 — status: diff-ready, seconds: 35, diffBytes: 355
+16:20 checkpoint Checkpoint superstep 3 (next: ["verify"])
+16:20 verify Verify / integrate: task cycle-20261218-001 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/3
+16:20 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+16:20 checkpoint Checkpoint superstep 5 (next: ["final"])
+16:20 checkpoint Checkpoint superstep 6 (next: [])
+16:20 checkpoint Checkpoint superstep 6 (next: [])
+16:20 cycle-end Cycle ended: cycle-20261218-001 — status: succeeded
+16:45 cycle-start Cycle started: cycle-20261218-002
+16:45 checkpoint Checkpoint superstep 0 (next: ["scan"])
+16:45 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=1
+16:45 checkpoint Checkpoint superstep 1 (next: ["plan"])
+16:46 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+16:46 delegate-start Delegate start: task cycle-20261218-002 on branch noctua/cycle-20261218-002
+16:47 delegate-end Delegate end: task cycle-20261218-002 — status: diff-ready, seconds: 30, diffBytes: 355
+16:47 checkpoint Checkpoint superstep 3 (next: ["verify"])
+16:47 verify Verify / integrate: task cycle-20261218-002 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/4
+16:47 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+16:47 checkpoint Checkpoint superstep 5 (next: ["final"])
+16:47 checkpoint Checkpoint superstep 6 (next: [])
+16:47 checkpoint Checkpoint superstep 6 (next: [])
+16:47 cycle-end Cycle ended: cycle-20261218-002 — status: succeeded
+16:48 shift-start Shift started (target: /home/ubuntu/repos/noctua, hours: 6, pid: 1095224)
+16:48 cycle-start Cycle started: cycle-20261218-003
+16:48 checkpoint Checkpoint superstep 0 (next: ["scan"])
+16:48 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=1
+16:48 checkpoint Checkpoint superstep 1 (next: ["plan"])
+16:48 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+16:48 delegate-start Delegate start: task cycle-20261218-003 on branch noctua/cycle-20261218-003
+16:48 delegate-end Delegate end: task cycle-20261218-003 — status: diff-ready, seconds: 7, diffBytes: 355
+16:48 checkpoint Checkpoint superstep 3 (next: ["verify"])
+16:48 verify Verify / integrate: task cycle-20261218-003 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/5
+16:48 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+16:48 checkpoint Checkpoint superstep 5 (next: ["final"])
+16:48 checkpoint Checkpoint superstep 6 (next: [])
+16:48 checkpoint Checkpoint superstep 6 (next: [])
+16:48 cycle-end Cycle ended: cycle-20261218-003 — status: succeeded
+17:13 cycle-start Cycle started: cycle-20261218-004
+17:13 checkpoint Checkpoint superstep 0 (next: ["scan"])
+17:13 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+17:13 checkpoint Checkpoint superstep 1 (next: ["plan"])
+17:13 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+17:13 delegate-start Delegate start: task cycle-20261218-004 on branch noctua/cycle-20261218-004
+17:14 shift-start Shift started (target: /home/ubuntu/repos/noctua, hours: 6, pid: 1103986)
+17:14 plug-restored Plug restored / cycle resumed: cycle-20261218-004
+17:14 resume Cycle cycle-20261218-004 resumed at superstep 2
+17:14 delegate-start Delegate start: task cycle-20261218-004 on branch noctua/cycle-20261218-004
+17:15 delegate-end Delegate end: task cycle-20261218-004 — status: diff-ready, seconds: 49, diffBytes: 583
+17:15 checkpoint Checkpoint superstep 3 (next: ["verify"])
+17:15 verify Verify / integrate: task cycle-20261218-004 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/6
+17:15 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+17:15 checkpoint Checkpoint superstep 5 (next: ["final"])
+17:15 checkpoint Checkpoint superstep 6 (next: [])
+17:15 checkpoint Checkpoint superstep 6 (next: [])
+17:15 cycle-end Cycle ended: cycle-20261218-004 — status: succeeded (resumed)
+17:15 cycle-start Cycle started: cycle-20261218-005
+17:15 checkpoint Checkpoint superstep 0 (next: ["scan"])
+17:15 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+17:15 checkpoint Checkpoint superstep 1 (next: ["plan"])
+17:15 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+17:15 delegate-start Delegate start: task cycle-20261218-005 on branch noctua/cycle-20261218-005
+17:16 delegate-end Delegate end: task cycle-20261218-005 — status: diff-ready, seconds: 48, diffBytes: 637
+17:16 checkpoint Checkpoint superstep 3 (next: ["verify"])
+17:16 verify Verify / integrate: task cycle-20261218-005 — status: integrate-failed, error: gh: Validation Failed (HTTP 422)
+
+17:16 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+17:16 checkpoint Checkpoint superstep 5 (next: ["final"])
+17:16 checkpoint Checkpoint superstep 6 (next: [])
+17:16 checkpoint Checkpoint superstep 6 (next: [])
+17:16 cycle-end Cycle ended: cycle-20261218-005 — status: succeeded
+17:41 cycle-start Cycle started: cycle-20261218-006
+17:41 checkpoint Checkpoint superstep 0 (next: ["scan"])
+17:41 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+17:41 checkpoint Checkpoint superstep 1 (next: ["plan"])
+17:41 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+17:41 delegate-start Delegate start: task cycle-20261218-006 on branch noctua/cycle-20261218-006
+17:41 delegate-end Delegate end: task cycle-20261218-006 — status: diff-ready, seconds: 15, diffBytes: 948
+17:41 checkpoint Checkpoint superstep 3 (next: ["verify"])
+17:41 verify Verify / integrate: task cycle-20261218-006 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/7
+17:41 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+17:41 checkpoint Checkpoint superstep 5 (next: ["final"])
+17:41 checkpoint Checkpoint superstep 6 (next: [])
+17:41 checkpoint Checkpoint superstep 6 (next: [])
+17:41 cycle-end Cycle ended: cycle-20261218-006 — status: succeeded
+18:06 cycle-start Cycle started: cycle-20261218-007
+18:06 checkpoint Checkpoint superstep 0 (next: ["scan"])
+18:06 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+18:06 checkpoint Checkpoint superstep 1 (next: ["plan"])
+18:06 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+18:06 delegate-start Delegate start: task cycle-20261218-007 on branch noctua/cycle-20261218-007
+18:07 delegate-end Delegate end: task cycle-20261218-007 — status: diff-ready, seconds: 27, diffBytes: 1062
+18:07 checkpoint Checkpoint superstep 3 (next: ["verify"])
+18:07 verify Verify / integrate: task cycle-20261218-007 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/8
+18:07 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+18:07 checkpoint Checkpoint superstep 5 (next: ["final"])
+18:07 checkpoint Checkpoint superstep 6 (next: [])
+18:07 checkpoint Checkpoint superstep 6 (next: [])
+18:07 cycle-end Cycle ended: cycle-20261218-007 — status: succeeded
+18:32 cycle-start Cycle started: cycle-20261218-008
+18:32 checkpoint Checkpoint superstep 0 (next: ["scan"])
+18:32 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+18:32 checkpoint Checkpoint superstep 1 (next: ["plan"])
+18:32 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+18:32 delegate-start Delegate start: task cycle-20261218-008 on branch noctua/cycle-20261218-008
+18:32 delegate-end Delegate end: task cycle-20261218-008 — status: no-change, seconds: 28, diffBytes: 0
+18:32 checkpoint Checkpoint superstep 3 (next: ["verify"])
+18:33 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+18:33 checkpoint Checkpoint superstep 5 (next: ["final"])
+18:33 checkpoint Checkpoint superstep 6 (next: [])
+18:33 checkpoint Checkpoint superstep 6 (next: [])
+18:33 cycle-end Cycle ended: cycle-20261218-008 — status: succeeded
+18:58 cycle-start Cycle started: cycle-20261218-009
+18:58 checkpoint Checkpoint superstep 0 (next: ["scan"])
+18:58 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+18:58 checkpoint Checkpoint superstep 1 (next: ["plan"])
+18:58 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+18:58 delegate-start Delegate start: task cycle-20261218-009 on branch noctua/cycle-20261218-009
+18:58 delegate-end Delegate end: task cycle-20261218-009 — status: diff-ready, seconds: 15, diffBytes: 1369
+18:58 checkpoint Checkpoint superstep 3 (next: ["verify"])
+18:58 verify Verify / integrate: task cycle-20261218-009 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/9
+18:58 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+18:58 checkpoint Checkpoint superstep 5 (next: ["final"])
+18:58 checkpoint Checkpoint superstep 6 (next: [])
+18:58 checkpoint Checkpoint superstep 6 (next: [])
+18:58 cycle-end Cycle ended: cycle-20261218-009 — status: succeeded
+19:23 cycle-start Cycle started: cycle-20261218-010
+19:23 checkpoint Checkpoint superstep 0 (next: ["scan"])
+19:23 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+19:23 checkpoint Checkpoint superstep 1 (next: ["plan"])
+19:23 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+19:23 delegate-start Delegate start: task cycle-20261218-010 on branch noctua/cycle-20261218-010
+19:24 delegate-end Delegate end: task cycle-20261218-010 — status: diff-ready, seconds: 67, diffBytes: 2412
+19:24 checkpoint Checkpoint superstep 3 (next: ["verify"])
+19:24 verify Verify / integrate: task cycle-20261218-010 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/10
+19:24 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+19:24 checkpoint Checkpoint superstep 5 (next: ["final"])
+19:24 checkpoint Checkpoint superstep 6 (next: [])
+19:24 checkpoint Checkpoint superstep 6 (next: [])
+19:24 cycle-end Cycle ended: cycle-20261218-010 — status: succeeded
+19:49 cycle-start Cycle started: cycle-20261218-011
+19:49 checkpoint Checkpoint superstep 0 (next: ["scan"])
+19:49 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+19:49 checkpoint Checkpoint superstep 1 (next: ["plan"])
+19:49 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+19:49 delegate-start Delegate start: task cycle-20261218-011 on branch noctua/cycle-20261218-011
+19:50 delegate-end Delegate end: task cycle-20261218-011 — status: no-change, seconds: 14, diffBytes: 0
+19:50 checkpoint Checkpoint superstep 3 (next: ["verify"])
+19:50 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+19:50 checkpoint Checkpoint superstep 5 (next: ["final"])
+19:50 checkpoint Checkpoint superstep 6 (next: [])
+19:50 checkpoint Checkpoint superstep 6 (next: [])
+19:50 cycle-end Cycle ended: cycle-20261218-011 — status: succeeded
+20:15 cycle-start Cycle started: cycle-20261218-012
+20:15 checkpoint Checkpoint superstep 0 (next: ["scan"])
+20:15 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=5
+20:15 checkpoint Checkpoint superstep 1 (next: ["plan"])
+20:15 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+20:15 delegate-start Delegate start: task cycle-20261218-012 on branch noctua/cycle-20261218-012
+20:15 delegate-end Delegate end: task cycle-20261218-012 — status: diff-ready, seconds: 19, diffBytes: 2342
+20:15 checkpoint Checkpoint superstep 3 (next: ["verify"])
+20:15 verify Verify / integrate: task cycle-20261218-012 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/11
+20:15 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+20:15 checkpoint Checkpoint superstep 5 (next: ["final"])
+20:15 checkpoint Checkpoint superstep 6 (next: [])
+20:15 checkpoint Checkpoint superstep 6 (next: [])
+20:15 cycle-end Cycle ended: cycle-20261218-012 — status: succeeded
+20:40 cycle-start Cycle started: cycle-20261218-013
+20:40 checkpoint Checkpoint superstep 0 (next: ["scan"])
+20:40 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=3
+20:40 checkpoint Checkpoint superstep 1 (next: ["plan"])
+20:40 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+20:40 delegate-start Delegate start: task cycle-20261218-013 on branch noctua/cycle-20261218-013
+20:41 delegate-end Delegate end: task cycle-20261218-013 — status: diff-ready, seconds: 70, diffBytes: 864
+20:41 checkpoint Checkpoint superstep 3 (next: ["verify"])
+20:41 verify Verify / integrate: task cycle-20261218-013 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/12
+20:41 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+20:41 checkpoint Checkpoint superstep 5 (next: ["final"])
+20:41 checkpoint Checkpoint superstep 6 (next: [])
+20:41 checkpoint Checkpoint superstep 6 (next: [])
+20:41 cycle-end Cycle ended: cycle-20261218-013 — status: succeeded
+21:06 cycle-start Cycle started: cycle-20261218-014
+21:06 checkpoint Checkpoint superstep 0 (next: ["scan"])
+21:07 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=3
+21:07 checkpoint Checkpoint superstep 1 (next: ["plan"])
+21:07 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+21:07 delegate-start Delegate start: task cycle-20261218-014 on branch noctua/cycle-20261218-014
+21:07 delegate-end Delegate end: task cycle-20261218-014 — status: diff-ready, seconds: 37, diffBytes: 1379
+21:07 checkpoint Checkpoint superstep 3 (next: ["verify"])
+21:07 verify Verify / integrate: task cycle-20261218-014 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/13
+21:07 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+21:07 checkpoint Checkpoint superstep 5 (next: ["final"])
+21:07 checkpoint Checkpoint superstep 6 (next: [])
+21:07 checkpoint Checkpoint superstep 6 (next: [])
+21:07 cycle-end Cycle ended: cycle-20261218-014 — status: succeeded
+21:32 cycle-start Cycle started: cycle-20261218-015
+21:32 checkpoint Checkpoint superstep 0 (next: ["scan"])
+21:32 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=2
+21:32 checkpoint Checkpoint superstep 1 (next: ["plan"])
+21:33 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+21:33 delegate-start Delegate start: task cycle-20261218-015 on branch noctua/cycle-20261218-015
+21:33 delegate-end Delegate end: task cycle-20261218-015 — status: diff-ready, seconds: 18, diffBytes: 887
+21:33 checkpoint Checkpoint superstep 3 (next: ["verify"])
+21:33 verify Verify / integrate: task cycle-20261218-015 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/14
+21:33 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+21:33 checkpoint Checkpoint superstep 5 (next: ["final"])
+21:33 checkpoint Checkpoint superstep 6 (next: [])
+21:33 checkpoint Checkpoint superstep 6 (next: [])
+21:33 cycle-end Cycle ended: cycle-20261218-015 — status: succeeded
+21:58 cycle-start Cycle started: cycle-20261218-016
+21:58 checkpoint Checkpoint superstep 0 (next: ["scan"])
+21:58 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=2
+21:58 checkpoint Checkpoint superstep 1 (next: ["plan"])
+21:58 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+21:58 delegate-start Delegate start: task cycle-20261218-016 on branch noctua/cycle-20261218-016
+21:58 delegate-end Delegate end: task cycle-20261218-016 — status: diff-ready, seconds: 18, diffBytes: 1249
+21:58 checkpoint Checkpoint superstep 3 (next: ["verify"])
+21:58 verify Verify / integrate: task cycle-20261218-016 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/15
+21:58 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+21:58 checkpoint Checkpoint superstep 5 (next: ["final"])
+21:58 checkpoint Checkpoint superstep 6 (next: [])
+21:58 checkpoint Checkpoint superstep 6 (next: [])
+21:58 cycle-end Cycle ended: cycle-20261218-016 — status: succeeded
+09:00 shift-start Shift started (target: /home/ubuntu/repos/noctua, hours: 3, pid: 1193180)
+09:00 shift-end Shift ended (cycles: 16, PRs: 12)
+09:01 shift-start Shift started (target: /home/ubuntu/repos/noctua, hours: 3, pid: 1193297)
+09:01 cycle-start Cycle started: cycle-20261218-017
+09:01 checkpoint Checkpoint superstep 0 (next: ["scan"])
+09:01 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+09:01 checkpoint Checkpoint superstep 1 (next: ["plan"])
+09:01 checkpoint Checkpoint superstep 2 (next: [])
+09:01 cycle-end Cycle ended: cycle-20261218-017 — status: failed
+09:21 cycle-start Cycle started: cycle-20261218-018
+09:21 checkpoint Checkpoint superstep 0 (next: ["scan"])
+09:21 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+09:21 checkpoint Checkpoint superstep 1 (next: ["plan"])
+09:22 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+09:22 delegate-start Delegate start: task cycle-20261218-018 on branch noctua/cycle-20261218-018
+09:23 delegate-end Delegate end: task cycle-20261218-018 — status: diff-ready, seconds: 59, diffBytes: 605
+09:23 checkpoint Checkpoint superstep 3 (next: ["verify"])
+09:23 verify Verify / integrate: task cycle-20261218-018 — status: pr-open, PR: https://github.com/Afar88/noctua/pull/16
+09:23 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+09:23 checkpoint Checkpoint superstep 5 (next: ["final"])
+09:23 checkpoint Checkpoint superstep 6 (next: [])
+09:23 checkpoint Checkpoint superstep 6 (next: [])
+09:23 cycle-end Cycle ended: cycle-20261218-018 — status: succeeded
+09:43 cycle-start Cycle started: cycle-20261218-019
+09:43 checkpoint Checkpoint superstep 0 (next: ["scan"])
+09:43 scan Scan: tests=passing, build=passing, todos=5, sonarIssues=0
+09:43 checkpoint Checkpoint superstep 1 (next: ["plan"])
+09:43 checkpoint Checkpoint superstep 2 (next: ["delegate"])
+09:43 delegate-start Delegate start: task cycle-20261218-019 on branch noctua/cycle-20261218-019
+09:43 delegate-end Delegate end: task cycle-20261218-019 — status: no-change, seconds: 18, diffBytes: 0
+09:43 checkpoint Checkpoint superstep 3 (next: ["verify"])
+09:43 checkpoint Checkpoint superstep 4 (next: ["cleanup"])
+09:43 checkpoint Checkpoint superstep 5 (next: ["final"])
+09:43 checkpoint Checkpoint superstep 6 (next: [])
+09:43 checkpoint Checkpoint superstep 6 (next: [])
+09:43 cycle-end Cycle ended: cycle-20261218-019 — status: succeeded
