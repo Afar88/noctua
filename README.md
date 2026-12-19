@@ -100,6 +100,8 @@ log as `plug-restored` / `resume` events.
 
 ## Tamper-evident receipts
 
+![Verifying the hash chain — 264 entries, any edit to history breaks it](docs/shots/chain-verify.png)
+
 Every line of the run log carries the SHA-256 of the line before it, back to a
 genesis hash. Edit, delete or reorder any event and verification fails. The
 morning report verifies the chain before quoting a single number — agents don't
