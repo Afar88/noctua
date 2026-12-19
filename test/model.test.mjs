@@ -21,3 +21,11 @@ test("MODEL_SPEC respects NIGHTSHIFT_MODEL environment variable or default", () 
     assert.equal(MODEL_SPEC, "google:gemini-3.5-flash-lite");
   }
 });
+
+test("crewModel caching handles module re-imports or reset behavior / multiple calls", () => {
+  // Verify multiple calls consistently return the exact same cached instance
+  const instanceA = crewModel();
+  const instanceB = crewModel();
+  assert.strictEqual(instanceA, instanceB);
+});
+
