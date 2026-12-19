@@ -23,8 +23,8 @@ Built for the **Night Shift** hackathon (WeMakeDevs × SonarSource × Future AGI
 Overnight on December 18–19 the crew ran unsupervised on **its own codebase** —
 the agents' night work improves the very system running them:
 
-- **17+ autonomous cycles** across 8+ hours, zero human intervention
-- **13 pull requests opened** — every one written by Tirion in a sandbox,
+- **19 autonomous cycles** across 17.4 hours, zero human intervention
+- **14 pull requests opened** (9 merged) — every one written by Tirion in a sandbox,
   every one gated by tests + build before it existed
 - The very first cycle **fixed a real SonarQube security issue** in the CI
   workflow (`npm ci` → `npm ci --ignore-scripts`,
