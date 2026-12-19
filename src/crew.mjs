@@ -67,7 +67,7 @@ function unfinishedCycle() {
 
 async function main() {
   const state = loadState();
-  const shiftEnd = new Date(state.startedAt).getTime() + shiftHours * 3600 * 1000;
+  const shiftEnd = Date.now() + shiftHours * 3600 * 1000;
   logLine(logFile, { type: "shift-start", targetRepo, shiftHours, pid: process.pid });
   console.log(`noctua online — target ${targetRepo}, shift ${shiftHours}h, pid ${process.pid}`);
 
