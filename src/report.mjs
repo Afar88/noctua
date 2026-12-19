@@ -32,7 +32,8 @@ function main() {
 
   // Find shift start and end
   let shiftStartEntry = logLines.find(l => l.type === "shift-start");
-  let shiftEndEntry = logLines.find(l => l.type === "shift-end");
+  const shiftEndEntries = logLines.filter(l => l.type === "shift-end");
+  let shiftEndEntry = shiftEndEntries.length ? shiftEndEntries[shiftEndEntries.length - 1] : undefined;
 
   let shiftStart = shiftStartEntry ? shiftStartEntry.at : (state.startedAt || "Unknown");
   let nightDate = shiftStart.slice(0, 10);
@@ -80,7 +81,7 @@ function main() {
   let mergedCount = 0;
   let openPrs = [];
   try {
-    const safeEnv = { PATH: "/usr/local/bin:/usr/bin:/bin" };
+    const safeEnv = { ...process.env, PATH: "/opt/.devin/package/custom_binaries:/usr/local/bin:/usr/bin:/bin" };
     const repoSlug = execFileSync("git", ["-C", targetRepo, "config", "--get", "remote.origin.url"], { encoding: "utf8", env: safeEnv }).trim().replace(/^.*github\.com[:\/]/, "").replace(/\.git$/, "");
     const apiOut = execFileSync("gh", ["api", `repos/${repoSlug}/pulls?state=all&per_page=100`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: safeEnv });
     const allPrs = JSON.parse(apiOut);
