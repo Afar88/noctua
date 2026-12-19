@@ -9,6 +9,7 @@ request only when the checks pass. Nothing is merged until CI and the SonarQube
 quality gate pass. If you pull the plug mid-task, the crew resumes exactly where
 it stopped. And every claim it makes is backed by a hash-chained, tamper-evident
 run log.
+**[▶ Demo video — 2:58](https://youtu.be/hvPnVizl6es)** — the night shift, the plug test, the receipts.
 
 Built for the **Night Shift** hackathon (WeMakeDevs × SonarSource × Future AGI).
 
@@ -45,7 +46,7 @@ Evidence you can check yourself:
 | Morning report | [`docs/MORNING-REPORT.md`](docs/MORNING-REPORT.md) |
 | SonarQube project (gate passing on main) | [sonarcloud.io/project/overview?id=Afar88_noctua](https://sonarcloud.io/project/overview?id=Afar88_noctua) |
 | The crew's pull requests | [github.com/Afar88/noctua/pulls](https://github.com/Afar88/noctua/pulls) |
-| Demo video (≤3 min) | see link at the top of this README when posted |
+| Demo video (2:58) | [youtu.be/hvPnVizl6es](https://youtu.be/hvPnVizl6es) |
 
 Verify the log yourself — if a single byte of history was edited, the chain breaks:
 
