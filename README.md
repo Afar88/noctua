@@ -118,6 +118,7 @@ plain-text rendering of the night (`runs/night-shift.log`, one line per event)
 is written alongside it.
 
 ```bash
+npm install   # once — the report needs the Omega packages
 node src/report.mjs --target /path/to/repo
 ```
 
