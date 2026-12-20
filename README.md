@@ -51,8 +51,10 @@ Evidence you can check yourself:
 Verify the log yourself — if a single byte of history was edited, the chain breaks:
 
 ```bash
-node -e "import('./src/tools.mjs').then(m => console.log(m.verifyLogChain('runs/noctua/noctua-log.jsonl')))"
+node verify.mjs
 ```
+
+Zero dependencies — no install needed, it runs on a fresh clone.
 
 ## What the agents do
 
